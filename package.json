@@ -1,0 +1,34 @@
+{
+  "name": "procraft",
+  "private": true,
+  "packageManager": "npm@11.6.2",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "start": "bash scripts/start.sh",
+    "dev": "turbo dev",
+    "dev:web": "turbo dev --filter=web",
+    "dev:mobile": "npm run dev -w mobile",
+    "dev:trigger": "npx trigger.dev@latest dev",
+    "dev:all": "npx concurrently --kill-others \"turbo dev\" \"npm run dev:trigger\"",
+    "build": "turbo build",
+    "build:web": "turbo build --filter=web",
+    "lint": "turbo lint",
+    "typecheck": "turbo typecheck"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "tailwindcss": "^3.4.19",
+    "turbo": "^2"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.78.0",
+    "expo": "~55.0.2",
+    "expo-server-sdk": "^6.0.0",
+    "react": "19.2.0",
+    "react-native": "0.83.2"
+  },
+  "version": "1.0.0"
+}

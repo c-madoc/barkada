@@ -1,0 +1,3 @@
+-- Fix search path for create_invite function (applied from previous session)
+-- This migration was applied directly to the database and the local file was missing.
+-- The actual changes are already in the database.
